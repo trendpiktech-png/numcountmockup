@@ -1,0 +1,12 @@
+# Netlify Build Configuration
+# This file tells Netlify how to securely build and deploy your site.
+
+[build]
+  # This command is the key to fixing the API key error.
+  # It finds the "__API_KEY__" placeholder in your index.tsx file
+  # and replaces it with the actual API key you set in your Netlify environment variables.
+  command = "sed -i 's|__API_KEY__|'\"$API_KEY\"'|g' index.tsx"
+  
+  # This tells Netlify where your final website files are.
+  # Since all your files are in the main directory, we use "."
+  publish = "."
